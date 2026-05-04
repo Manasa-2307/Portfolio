@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>3D Cube Resume</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0a0a0a;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+/* Scene */
+.scene {
+  width: 320px;
+  height: 320px;
+  perspective: 1000px;
+}
+
+/* Cube */
+.cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: rotate 12s infinite linear;
+}
+
+/* Faces */
+.face {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background: rgba(0, 150, 255, 0.1);
+  border: 2px solid rgba(0, 200, 255, 0.7);
+
+  /* Glow */
+  box-shadow:
+    0 0 15px #00eaff,
+    inset 0 0 20px #00eaff;
+}
+
+/* Positioning faces */
+.front  { transform: rotateY(0deg) translateZ(160px); }
+.back   { transform: rotateY(180deg) translateZ(160px); }
+.right  { transform: rotateY(90deg) translateZ(160px); }
+.left   { transform: rotateY(-90deg) translateZ(160px); }
+.top    { transform: rotateX(90deg) translateZ(160px); }
+.bottom { transform: rotateX(-90deg) translateZ(160px); }
+
+/* Auto rotation */
+@keyframes rotate {
+  0%   { transform: rotateX(0) rotateY(0); }
+  25%  { transform: rotateX(0) rotateY(90deg); }
+  50%  { transform: rotateX(0) rotateY(180deg); }
+  75%  { transform: rotateX(90deg) rotateY(180deg); }
+  100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+/* Pause on hover */
+.scene:hover .cube {
+  animation-play-state: paused;
+}
+
+/* Text styling */
+h2 {
+  margin-bottom: 10px;
+  color: #00eaff;
+}
+
+p {
+  font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="scene">
+  <div class="cube">
+
+    <div class="face front">
+      <div>
+        <h2>Introduction</h2>
+        <p>I am a frontend developer passionate about UI/UX and interactive design.</p>
+      </div>
+    </div>
+
+    <div class="face back">
+      <div>
+        <h2>Work</h2>
+        <p>Worked on responsive web apps and modern UI systems.</p>
+      </div>
+    </div>
+
+    <div class="face right">
+      <div>
+        <h2>Project</h2>
+        <p>3D Portfolio, Dashboard UI, Animation-based landing pages.</p>
+      </div>
+    </div>
+
+    <div class="face left">
+      <div>
+        <h2>Certificate</h2>
+        <p>Frontend Development, JavaScript Advanced, UI/UX Design.</p>
+      </div>
+    </div>
+
+    <div class="face top">
+      <div>
+        <h2>Education</h2>
+        <p>Bachelor's Degree in Computer Science.</p>
+      </div>
+    </div>
+
+    <div class="face bottom">
+      <div>
+        <h2>Hobby</h2>
+        <p>Designing interfaces, coding experiments, gaming.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
